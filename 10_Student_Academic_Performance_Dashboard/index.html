@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="dashboard">
+        <header id="dashboard-header">
+            <h1>Student Academic Performance Dashboard</h1>
+            <p class="subtitle">Enter personal details and subject marks to evaluate grades and semester eligibility</p>
+        </header>
+
+        <form id="performance-form">
+            <div class="sections-row">
+                <section class="panel">
+                    <h2>Student Details</h2>
+
+                    <label for="student-name">Student Name</label>
+                    <input type="text" id="student-name" name="studentName" placeholder="Enter full name" required>
+
+                    <label for="student-id">Student ID</label>
+                    <input type="number" id="student-id" name="studentId" min="1" placeholder="Enter numeric student ID" required>
+
+                    <label for="course">Course</label>
+                    <select id="course" name="course" required>
+                        <option value="">-- Select Course --</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+
+                    <p class="field-label">Gender</p>
+                    <div class="inline-options">
+                        <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+
+                    <p class="field-label">Subjects</p>
+                    <ul class="checkbox-list">
+                        <li><label><input type="checkbox" name="subjects" value="Web Technologies" checked> Web Technologies</label></li>
+                        <li><label><input type="checkbox" name="subjects" value="Database Management" checked> Database Management</label></li>
+                        <li><label><input type="checkbox" name="subjects" value="Computer Networks" checked> Computer Networks</label></li>
+                        <li><label><input type="checkbox" name="subjects" value="Python Programming"> Python Programming</label></li>
+                    </ul>
+                </section>
+
+                <section class="panel">
+                    <h2>Subject Marks (0–100)</h2>
+
+                    <label for="marks1">Web Technologies Marks</label>
+                    <input type="number" id="marks1" min="0" max="100" placeholder="0 - 100" required>
+
+                    <label for="marks2">Database Management Marks</label>
+                    <input type="number" id="marks2" min="0" max="100" placeholder="0 - 100" required>
+
+                    <label for="marks3">Computer Networks Marks</label>
+                    <input type="number" id="marks3" min="0" max="100" placeholder="0 - 100" required>
+
+                    <div class="grading-guide">
+                        <h3>Grade Scale</h3>
+                        <ul>
+                            <li>90–100: A+</li>
+                            <li>80–89: A</li>
+                            <li>70–79: B</li>
+                            <li>60–69: C</li>
+                            <li>40–59: D</li>
+                            <li>Below 40: Fail</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" id="calculate-btn">Calculate Performance</button>
+                <button type="reset" id="reset-btn">Reset Form</button>
+            </div>
+        </form>
+
+        <section id="result-panel" class="result-hidden"></section>
+    </div>
+
+    <script>
+        window.addEventListener("load", function () {
+            alert("Welcome to the Student Academic Performance Dashboard!");
+            let promptName = prompt("Please enter the student's name:", "Aarav Sharma");
+            if (promptName !== null && promptName.trim() !== "") {
+                document.getElementById("student-name").value = promptName.trim();
+            }
+        });
+
+        document.getElementById("performance-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let wantsCalculation = confirm("Do you want to calculate your academic performance?");
+            if (!wantsCalculation) {
+                return;
+            }
+
+            let studentName = document.getElementById("student-name").value.trim();
+            let studentId = document.getElementById("student-id").value.trim();
+            let course = document.getElementById("course").value;
+            let genderInput = document.querySelector('input[name="gender"]:checked');
+            let gender = genderInput ? genderInput.value : "Not specified";
+
+            let subjectNodes = document.querySelectorAll('input[name="subjects"]:checked');
+            let selectedSubjects = [];
+            subjectNodes.forEach(function (node) {
+                selectedSubjects.push(node.value);
+            });
+
+            let m1Val = document.getElementById("marks1").value;
+            let m2Val = document.getElementById("marks2").value;
+            let m3Val = document.getElementById("marks3").value;
+
+            let marks1 = Number(m1Val);
+            let marks2 = Number(m2Val);
+            let marks3 = Number(m3Val);
+
+            let resultPanel = document.getElementById("result-panel");
+
+            let invalidMarks =
+                m1Val === "" || m2Val === "" || m3Val === "" ||
+                Number.isNaN(marks1) || Number.isNaN(marks2) || Number.isNaN(marks3) ||
+                marks1 < 0 || marks1 > 100 ||
+                marks2 < 0 || marks2 > 100 ||
+                marks3 < 0 || marks3 > 100;
+
+            if (invalidMarks) {
+                resultPanel.className = "result-error";
+                resultPanel.innerHTML = "<h2>Validation Error</h2><p>All subject marks must be valid numbers between 0 and 100.</p>";
+                return;
+            }
+
+            let totalMarks = marks1 + marks2 + marks3;
+            let averageMarks = totalMarks / 3;
+            let passedAllSubjects = marks1 >= 40 && marks2 >= 40 && marks3 >= 40;
+
+            let grade;
+            if (!passedAllSubjects || averageMarks < 40) {
+                grade = "Fail";
+            } else if (averageMarks >= 90) {
+                grade = "A+";
+            } else if (averageMarks >= 80) {
+                grade = "A";
+            } else if (averageMarks >= 70) {
+                grade = "B";
+            } else if (averageMarks >= 60) {
+                grade = "C";
+            } else {
+                grade = "D";
+            }
+
+            let resultStatus = passedAllSubjects ? "Pass" : "Fail";
+            let eligibility = passedAllSubjects ? "Eligible for Next Semester" : "Not Eligible for Next Semester";
+
+            resultPanel.className = passedAllSubjects ? "result-pass" : "result-fail";
+            resultPanel.innerHTML =
+                "<h2>Academic Performance Summary</h2>" +
+                "<p><strong>Student Name:</strong> " + studentName + "</p>" +
+                "<p><strong>Student ID:</strong> " + studentId + "</p>" +
+                "<p><strong>Course:</strong> " + course + "</p>" +
+                "<p><strong>Gender:</strong> " + gender + "</p>" +
+                "<p><strong>Selected Subjects:</strong> " + (selectedSubjects.length > 0 ? selectedSubjects.join(", ") : "None") + "</p>" +
+                "<p><strong>Marks:</strong> Web Technologies: " + marks1 + " | Database Management: " + marks2 + " | Computer Networks: " + marks3 + "</p>" +
+                "<p><strong>Total Marks:</strong> " + totalMarks + " / 300</p>" +
+                "<p><strong>Average Marks:</strong> " + averageMarks.toFixed(2) + "%</p>" +
+                "<p><strong>Grade:</strong> " + grade + "</p>" +
+                "<p><strong>Result:</strong> " + resultStatus + "</p>" +
+                "<p class=\"eligibility\"><strong>Semester Promotion:</strong> " + eligibility + "</p>";
+        });
+
+        document.getElementById("reset-btn").addEventListener("click", function () {
+            let resultPanel = document.getElementById("result-panel");
+            resultPanel.className = "result-hidden";
+            resultPanel.innerHTML = "";
+        });
+    </script>
+</body>
+</html>

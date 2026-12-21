@@ -1,0 +1,50 @@
+* {
+    color: darkgrey;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f9fafb;
+}
+
+h1, p {
+    background-color: lightgrey;
+}
+
+p {
+    color: darkgreen;
+    font-size: 18px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.event-info {
+    background-color: lightyellow;
+    padding: 24px;
+    margin-top: 20px;
+    border: 2px solid #d4c46a;
+    border-radius: 10px;
+    max-width: 650px;
+}
+
+#main-heading {
+    background-color: lightblue;
+    padding: 18px 24px;
+    margin: 0;
+    border-radius: 10px;
+    max-width: 650px;
+    text-align: center;
+}
+
+.event-name {
+    color: blue;
+    font-weight: bold;
+}
+
+.venue {
+    color: red;
+    font-weight: bold;
+}

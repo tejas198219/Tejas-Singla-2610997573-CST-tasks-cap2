@@ -1,0 +1,70 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 20px;
+}
+
+.profile-section {
+    max-width: 760px;
+    border: 2px solid black;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: #ffffff;
+}
+
+.employee-name {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    padding-bottom: 6px;
+}
+
+.designation {
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #374151;
+    margin: 0 0 18px 0;
+}
+
+.department-heading {
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+    font-size: 22px;
+    margin: 16px 0;
+    padding: 10px;
+    background-color: #ecfdf5;
+}
+
+.introduction {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    color: #1f2937;
+    margin: 18px 0;
+    padding: 4px 0;
+}
+
+.details-section {
+    border: 1px dashed gray;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background-color: #f9fafb;
+}
+
+.details-section p {
+    font-size: 15px;
+    margin: 10px 0;
+    color: #111827;
+}
+
+.email {
+    text-decoration: underline;
+    color: #1d4ed8;
+}
